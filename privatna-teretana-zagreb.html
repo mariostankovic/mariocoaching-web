@@ -215,7 +215,7 @@
   }
 
   /* GALERIJA PROSTORA (slider koji se lista) */
-  .space-section{padding:110px 0; background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden;}
+  .space-section{padding:110px 0; background:var(--void); overflow:hidden;}
   .space-track{
     display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
     padding:0 max(24px, calc((100vw - 1180px) / 2 + 24px)); scroll-padding:0 max(24px, calc((100vw - 1180px) / 2 + 24px));
@@ -331,8 +331,16 @@
   .compare-grid, .testimonials{display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:4px; scrollbar-width:none;}
   .compare-grid::-webkit-scrollbar, .testimonials::-webkit-scrollbar{display:none;}
   .testimonials{align-items:flex-start; margin-top:48px;}
-  .transformation-card{flex:0 0 clamp(240px, 70vw, 340px); aspect-ratio:3/4; border-radius:4px; overflow:hidden; border:1px solid var(--line); background:var(--void); scroll-snap-align:start;}
-  .transformation-card img{width:100%; height:100%; object-fit:cover;}
+  .transformation-card{flex:0 0 clamp(240px, 70vw, 340px); scroll-snap-align:start;}
+  .t-img{aspect-ratio:6/5; border-radius:4px; overflow:hidden;}
+  .t-img img{width:100%; height:100%; object-fit:contain; object-position:center bottom; display:block;}
+  .t-cap{padding:14px 2px 0; text-align:center;}
+  .t-res{font-family:var(--display); font-size:1.45rem; font-weight:600; line-height:1.15; color:var(--paper);}
+  .t-desc{color:var(--ice); font-size:0.92rem; margin-top:4px;}
+  .t-arrows{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px;}
+  .t-arrow{font-size:0.82rem; font-weight:600; padding:4px 10px; border-radius:20px; white-space:nowrap;}
+  .t-arrow.down{color:#FF5C5C; background:rgba(255,92,92,0.12);}
+  .t-arrow.up{color:#3DDC84; background:rgba(61,220,132,0.12);}
   .testimonial{background:var(--void); border:1px solid var(--line); border-radius:4px; padding:28px 24px; flex:0 0 clamp(240px, 80vw, 320px); scroll-snap-align:start;}
   .testimonial p{color:var(--ice); font-size:0.95rem; margin-bottom:18px; white-space:pre-line;}
   .testimonial-name{font-family:var(--mono); font-size:0.8rem; color:var(--blue); text-transform:uppercase; letter-spacing:0.06em;}
@@ -387,6 +395,25 @@
   .submit-btn{align-self:flex-start;}
   @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} }
   @media (max-width:760px){ .contact-info{text-align:center;} .contact-info .eyebrow{justify-content:center;} }
+
+  /* REZULTATI (transformacije + recenzije) */
+  .proof-intro{max-width:620px; margin:-30px auto 40px; text-align:center; color:var(--ice);}
+  .scroller-arrows-below{display:flex; justify-content:center; gap:14px; margin-top:22px;}
+  .scroller-arrow-below{width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--void); color:var(--paper); font-size:1.4rem; cursor:pointer; transition:border-color .15s ease;}
+  .scroller-arrow-below:hover{border-color:var(--blue);}
+  .reviews-cta{text-align:center; margin-top:36px;}
+
+  /* Gumbi za poziv i WhatsApp */
+  [hidden]{display:none !important;}
+  .btn-wa{background:#25D366; color:#0A0C10; border-color:#25D366;}
+  .btn-wa:hover{background:#1fbd5a;}
+  .mobile-cta{display:none;}
+  @media (max-width:760px){
+    .mobile-cta{position:fixed; left:0; right:0; bottom:0; z-index:120; display:grid; grid-template-columns:1fr; gap:10px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(10,12,16,0.94); backdrop-filter:blur(10px); border-top:1px solid var(--line);}
+    .mobile-cta .btn{text-align:center; padding:14px 10px; font-size:0.95rem;}
+    body.has-mobile-cta{padding-bottom:78px;}
+    body.has-mobile-cta .hero-actions [data-wa]{display:none !important;}
+  }
 
   /* FOOTER */
   footer{border-top:1px solid var(--line); padding:36px 0;}
@@ -481,10 +508,34 @@
       <div class="eyebrow">Trening uživo</div>
       <h1>Privatna teretana <em>Zagreb Dubrava</em></h1>
       <p class="hero-subline">Trening s osobnim trenerom, bez gužve i čekanja.</p>
+      <div class="hero-actions" style="margin:28px 0 0;">
+        <a href="#kontakt" class="btn btn-primary">Rezerviraj besplatne konzultacije</a>
+        <a href="#" class="btn btn-wa" data-wa hidden>Pošalji WhatsApp poruku</a>
+      </div>
       <div class="hero-stats">
         <div class="hero-stat"><b>5.0 ★</b><span>Google ocjena</span></div>
         <div class="hero-stat"><b>70+</b><span>Klijenata</span></div>
         <div class="hero-stat"><b>6+</b><span>Godina iskustva</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REZULTATI: transformacije i recenzije (isti sadržaj kao na početnoj, uređuje se kroz admin panel) -->
+  <section id="rezultati" class="panel-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Transformacije</div>
+        <h2>Ljudi koji su odlučili poduzeti prvi korak</h2>
+      </div>
+
+      <div class="compare-grid" id="compareGrid"></div>
+      <div class="scroller-arrows-below">
+        <button class="scroller-arrow-below" id="compareScrollPrev" aria-label="Prethodna transformacija">‹</button>
+        <button class="scroller-arrow-below" id="compareScrollNext" aria-label="Sljedeća transformacija">›</button>
+      </div>
+
+      <div class="reviews-cta">
+        <a href="https://maps.app.goo.gl/yKbbBBhrEuMQH3Xq7" target="_blank" rel="noopener" class="btn btn-ghost">Pročitaj sve recenzije na Googleu (5.0 ★)</a>
       </div>
     </div>
   </section>
@@ -506,6 +557,46 @@
         <li><strong>Vraćaš se nakon pauze ili ozljede</strong> i želiš to napraviti sigurno.</li>
         <li><strong>Želiš trenirati u manjoj grupi (2-3 osobe)</strong> s partnerom ili prijateljima, uz punu podršku trenera.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- CIJENA -->
+  <section id="cijena" class="panel-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Cijena</div>
+        <h2>Odaberi kako želiš trenirati</h2>
+        <p>Prvi korak su uvijek besplatne konzultacije, bez ikakve obveze.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div class="price-tag">Najpopularnije</div>
+          <h3>Osobni trening 1 na 1</h3>
+          <div class="price">360 € <small>/ 12 treninga</small></div>
+          <div class="price-note">30 € po treningu</div>
+          <ul>
+            <li>12 individualnih treninga u privatnoj teretani</li>
+            <li>Fleksibilni termini po dogovoru</li>
+            <li>Plan treninga složen prema tvom cilju</li>
+            <li>Smjernice za prehranu bez zabrana</li>
+            <li>Iskoristivo unutar 5 tjedana</li>
+          </ul>
+          <a href="prijava.html?format=uzivo" class="btn btn-primary" data-usluga="uzivo">Besplatne konzultacije</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tag">Grupni trening</div>
+          <h3>Trening u manjoj grupi (2-3 osobe)</h3>
+          <div class="price">Na upit</div>
+          <div class="price-note">Povoljnije po osobi nego individualno</div>
+          <ul>
+            <li>Treniraj s partnerom ili prijateljima</li>
+            <li>Dodatna motivacija i međusobna podrška</li>
+            <li>I dalje ispravljam tehniku svakome</li>
+            <li>Plan prilagođen razini svakog člana</li>
+          </ul>
+          <a href="prijava.html?format=uzivo" class="btn btn-ghost" data-usluga="grupa">Pitaj za cijenu</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -601,45 +692,6 @@
     </div>
   </section>
 
-  <!-- CIJENA -->
-  <section id="cijena">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Cijena</div>
-        <h2>Odaberi kako želiš trenirati</h2>
-        <p>Prvi korak su uvijek besplatne konzultacije, bez ikakve obveze.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card featured">
-          <div class="price-tag">Najpopularnije</div>
-          <h3>Osobni trening 1 na 1</h3>
-          <div class="price">360 € <small>/ 12 treninga</small></div>
-          <div class="price-note">30 € po treningu</div>
-          <ul>
-            <li>12 individualnih treninga u privatnoj teretani</li>
-            <li>Fleksibilni termini po dogovoru</li>
-            <li>Plan treninga složen prema tvom cilju</li>
-            <li>Smjernice za prehranu bez zabrana</li>
-            <li>Iskoristivo unutar 5 tjedana</li>
-          </ul>
-          <a href="prijava.html?format=uzivo" class="btn btn-primary" data-usluga="uzivo">Besplatne konzultacije</a>
-        </div>
-        <div class="price-card">
-          <div class="price-tag">Grupni trening</div>
-          <h3>Trening u manjoj grupi (2-3 osobe)</h3>
-          <div class="price">Na upit</div>
-          <div class="price-note">Povoljnije po osobi nego individualno</div>
-          <ul>
-            <li>Treniraj s partnerom ili prijateljima</li>
-            <li>Dodatna motivacija i međusobna podrška</li>
-            <li>I dalje ispravljam tehniku svakome</li>
-            <li>Plan prilagođen razini svakog člana</li>
-          </ul>
-          <a href="prijava.html?format=uzivo" class="btn btn-ghost" data-usluga="grupa">Pitaj za cijenu</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- LOKACIJA -->
   <section id="lokacija" class="panel-bg">
@@ -671,7 +723,8 @@
       <div class="contact-info">
         <div class="eyebrow">Kontakt</div>
         <h2>Rezerviraj besplatne konzultacije</h2>
-        <p>Ispuni <a href="prijava.html?format=uzivo" style="color:var(--cyan); text-decoration:underline;">prijavnicu</a> i javljam se unutar 24h da dogovorimo termin. Ili me kontaktiraj direktno:</p>
+        <p>Ispuni <a href="prijava.html?format=uzivo" style="color:var(--cyan); text-decoration:underline;">prijavnicu</a> i javljam se isti dan da dogovorimo termin. Ili me kontaktiraj direktno:</p>
+        <a class="contact-channel" href="#" data-wa hidden><span>WhatsApp</span>Pošalji poruku</a>
         <a class="contact-channel" href="mailto:mariostankoviccoaching@gmail.com"><span>Email</span>mariostankoviccoaching@gmail.com</a>
         <a class="contact-channel" href="https://www.instagram.com/mariostankovicc/" target="_blank" rel="noopener"><span>Instagram</span>@mariostankovicc</a>
         <a class="contact-channel" href="#lokacija"><span>Teretana</span>Ulica Križnog puta 19, Dubrava</a>
@@ -687,9 +740,13 @@
             <input type="text" id="ime" name="ime" required>
           </div>
           <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
+            <label for="telefon">Broj mobitela</label>
+            <input type="tel" id="telefon" name="telefon" required autocomplete="tel" inputmode="tel" placeholder="npr. 091 234 5678">
           </div>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
         </div>
         <div>
           <label for="usluga">Zanima me</label>
@@ -709,6 +766,11 @@
     </div>
   </section>
 </main>
+
+<!-- WhatsApp gumb zalijepljen na dnu ekrana na mobitelu (prikaže se kad je upisan broj u admin panelu) -->
+<div class="mobile-cta" id="mobileCta" hidden>
+  <a href="#" class="btn btn-wa" data-wa>Pošalji WhatsApp poruku</a>
+</div>
 
 <footer>
   <div class="wrap footer-row">
@@ -744,15 +806,49 @@
     });
   });
 
+  // Broj mobitela iz content/settings.json (polje "telefon" u admin panelu).
+  // Dok broj nije upisan, gumbi Nazovi i WhatsApp ostaju skriveni.
+  fetch('content/settings.json')
+    .then(r => r.json())
+    .then(data => {
+      const raw = (data.telefon || '').trim();
+      let digits = raw.replace(/[^0-9]/g, '');
+      if(!digits) return;
+      if(digits.startsWith('00')) digits = digits.slice(2);
+      if(digits.startsWith('0')) digits = '385' + digits.slice(1);
+      const waText = encodeURIComponent('Bok Mario, zanima me trening u privatnoj teretani.');
+      document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:+' + digits; a.hidden = false; });
+      document.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/' + digits + '?text=' + waText; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+      document.querySelectorAll('[data-phone-text]').forEach(el => { el.textContent = raw; el.style.fontWeight = 'inherit'; });
+      const bar = document.getElementById('mobileCta');
+      if(bar){ bar.hidden = false; document.body.classList.add('has-mobile-cta'); }
+    })
+    .catch(() => {});
+
+  // Praćenje klikova za Google Ads (radi tek kad se doda Google tag na stranicu)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if(!a || typeof window.gtag !== 'function') return;
+    if(a.href.startsWith('tel:')) window.gtag('event', 'klik_poziv');
+    else if(a.href.includes('wa.me/')) window.gtag('event', 'klik_whatsapp');
+  });
+
   // Transformacije (isti sadržaj kao na početnoj, iz content/transformations.json)
   fetch('content/transformations.json')
     .then(r => r.json())
     .then(data => {
       const grid = document.getElementById('compareGrid');
       if(!grid || !data.items) return;
-      grid.innerHTML = data.items.filter(i => i.image).map(item => `
-        <div class="transformation-card"><img src="${item.image}" alt="${item.label || 'Transformacija klijenta'}" loading="lazy"></div>
-      `).join('');
+      grid.innerHTML = data.items.filter(i => i.image).map(item => {
+        const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const cap = (item.rezultat || item.opis || item.strelice) ? `
+          <div class="t-cap">
+            ${item.rezultat ? `<div class="t-res">${esc(item.rezultat)}</div>` : ''}
+            ${item.opis ? `<div class="t-desc">${esc(item.opis)}</div>` : ''}
+            ${item.strelice ? `<div class="t-arrows"><span class="t-arrow down">▼ masti</span><span class="t-arrow up">▲ mišići</span></div>` : ''}
+          </div>` : '';
+        return `<div class="transformation-card"><div class="t-img"><img src="${esc(item.image)}" alt="${esc(item.label || 'Transformacija klijenta')}" loading="lazy"></div>${cap}</div>`;
+      }).join('');
     })
     .catch(() => {});
 

@@ -1,24 +1,49 @@
 {
   "items": [
     {
-      "image": "images/uploads/klijent-5.png",
-      "label": ""
+      "image": "images/uploads/transformacija-1.jpg",
+      "label": "Transformacija klijenta 1",
+      "rezultat": "−15 kg",
+      "opis": "97 kg → 82 kg",
+      "strelice": true
     },
     {
-      "image": "images/uploads/klijent-1-jurica-mrsavljenje.png",
-      "label": ""
+      "image": "images/uploads/transformacija-2.jpg",
+      "label": "Transformacija klijenta 2",
+      "rezultat": "−50 kg",
+      "opis": "130 kg → 80 kg · 2 godine · trening uživo",
+      "strelice": true
     },
     {
-      "image": "images/uploads/klijent-4.png"
+      "image": "images/uploads/transformacija-3.jpg",
+      "label": "Transformacija klijenta 3",
+      "rezultat": "−7,5 kg",
+      "opis": "4,5 mjeseca · online trening",
+      "strelice": true
     },
     {
-      "image": "images/uploads/klijent-2-mrsavljenje.png"
+      "image": "images/uploads/transformacija-4.jpg",
+      "label": "Transformacija klijenta 4",
+      "rezultat": "Ista haljina, 2 broja prevelika",
+      "opis": "Trening uživo",
+      "strelice": true
     },
     {
-      "image": "images/uploads/klijent-3-mrsavljenje.png"
+      "image": "images/uploads/transformacija-5.jpg",
+      "label": "Transformacija klijenta 5",
+      "rezultat": "−10 kg",
+      "opis": "6 mjeseci · online trening",
+      "strelice": true
     },
     {
-      "image": "images/uploads/recenzije-klijenata.png"
+      "image": "images/uploads/transformacija-6.jpg",
+      "label": "Transformacija klijenta 6",
+      "rezultat": "−15 kg",
+      "opis": "7 mjeseci · online trening"
+    },
+    {
+      "image": "images/uploads/recenzije-klijenata.jpg",
+      "label": "Recenzije klijenata"
     }
   ]
 }

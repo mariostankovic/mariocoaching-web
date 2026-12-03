@@ -20,6 +20,9 @@ collections:
             fields:
               - {name: "label", label: "Naziv (interno, npr. ime klijenta)", widget: "string", required: false}
               - {name: "image", label: "Fotografija (prije/poslije, napravljena u Canvi)", widget: "image", required: false}
+              - {name: "rezultat", label: "Rezultat ispod slike (veliko, npr. -15 kg)", widget: "string", required: false}
+              - {name: "opis", label: "Opis ispod rezultata (npr. 97 kg → 82 kg · 6 mjeseci · online trening)", widget: "string", required: false}
+              - {name: "strelice", label: "Prikaži oznake ▼ masti ▲ mišići", widget: "boolean", required: false, default: false}
 
   - name: "testimonials"
     label: "Recenzije"
@@ -71,6 +74,7 @@ collections:
             fields:
               - {name: "text", label: "Tekst", widget: "string"}
           - {name: "contact_email", label: "Email", widget: "string"}
+          - {name: "telefon", label: "Broj mobitela za WhatsApp gumb (npr. 091 234 5678)", widget: "string", required: false}
           - {name: "instagram_url", label: "Instagram link", widget: "string"}
           - {name: "tiktok_url", label: "TikTok link", widget: "string"}
 

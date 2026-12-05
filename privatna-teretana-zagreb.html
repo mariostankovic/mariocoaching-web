@@ -833,12 +833,13 @@
     })
     .catch(() => {});
 
-  // Praćenje klikova za Google Ads (radi tek kad se doda Google tag na stranicu)
+  // Google Ads konverzija: klik na WhatsApp gumb
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if(!a || typeof window.gtag !== 'function') return;
-    if(a.href.startsWith('tel:')) window.gtag('event', 'klik_poziv');
-    else if(a.href.includes('wa.me/')) window.gtag('event', 'klik_whatsapp');
+    if(a.href.includes('wa.me/')) {
+      window.gtag('event', 'conversion', {'send_to': 'AW-18611236935/ZsIJCIyT38UdEMfgw6pF', 'transport_type': 'beacon'});
+    }
   });
 
   // Transformacije (isti sadržaj kao na početnoj, iz content/transformations.json)
